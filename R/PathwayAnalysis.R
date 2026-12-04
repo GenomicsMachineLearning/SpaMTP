@@ -5,7 +5,7 @@
 #' @param max_path_size The max number of  in a specific pathway (default = 500).
 #' @param alternative The hypothesis of the fisher exact test (default = "greater").
 #' @param pathway_all_info Whether to included all genes/ screened in the return (default = FALSE).
-#' @param pval_cutoff A numerical value defining the adjusted p value cutoff for keeing significant pathways (default = NULL).
+#' @param pval_cutoff A numerical value defining the fdr threshold cutoff for keeping significant pathways (default = NULL).
 #' @param verbose Boolean indicating whether to show informative messages. If FALSE these messages will be suppressed (default = TRUE).
 #' @param ... Additional parameters that can be passed through to `annotateTable()` when running `mz`-based analysis. Please see documentation for `annotateTable()` for more details.
 #'
@@ -281,7 +281,7 @@ FishersPathwayAnalysis <- function (Analyte,
       # Detected  in pathway, not in analytelist
       max(0,as.numeric(total_in_pathways - analytes_in_pathways)),
       # Detected  not in pathway, in analyte list
-      max(0,as.numeric(total_inlist_analytes - total_in_pathways)),
+      max(0,as.numeric(total_inlist_analytes - analytes_in_pathways)),
       # Detected  not in pathway
       # Pathway elements not detected
       as.numeric(total_in_background -
