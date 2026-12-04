@@ -527,7 +527,7 @@ knitr::kable(annotation_info_table, row.names = FALSE)
 | schema_version | 2                          |
 | engine         | indexed-chemical-v2        |
 | ramp_version   | 3.0.7                      |
-| generated_at   | 2026-09-19 03:25:28 UTC    |
+| generated_at   | 2026-12-04 06:11:28 UTC    |
 | candidates     | 4                          |
 | assay          | SPM                        |
 | raw_mz_column  | raw_mz                     |
@@ -646,13 +646,13 @@ information to further prioritise the candidates stored here.
 sessionInfo()
 ```
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R version 4.6.2 (2026-10-29)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8        LC_COLLATE=C.UTF-8    
@@ -669,40 +669,35 @@ sessionInfo()
     ## [1] SpaMTP_1.1.0.9000
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] RColorBrewer_1.1-3     rstudioapi_0.19.0      jsonlite_2.0.0         magrittr_2.0.5        
-    ##   [5] spatstat.utils_3.2-5   farver_2.1.2           rmarkdown_2.32         fs_2.1.0              
-    ##   [9] ragg_1.5.2             vctrs_0.7.3            ROCR_1.0-12            memoise_2.0.1         
-    ##  [13] spatstat.explore_3.8-2 htmltools_0.5.9        sass_0.4.10            sctransform_0.4.3     
-    ##  [17] parallelly_1.48.0      KernSmooth_2.23-26     bslib_0.12.0           htmlwidgets_1.6.4     
-    ##  [21] desc_1.4.3             ica_1.0-3              plyr_1.8.9             plotly_4.12.1         
-    ##  [25] zoo_1.9-0              cachem_1.1.0           whisker_0.4.1          igraph_2.3.3          
-    ##  [29] mime_0.13              lifecycle_1.0.5        pkgconfig_2.0.3        Matrix_1.7-5          
-    ##  [33] R6_2.6.1               fastmap_1.2.0          fitdistrplus_1.2-6     future_1.75.0         
-    ##  [37] shiny_1.14.0           digest_0.6.39          S4Vectors_0.50.2       patchwork_1.3.2       
-    ##  [41] Seurat_5.5.1           tensor_1.5.1           RSpectra_0.16-2        irlba_2.3.7           
-    ##  [45] textshaping_1.0.5      progressr_1.0.0        spatstat.sparse_3.2-0  httr_1.4.9            
-    ##  [49] polyclip_1.10-7        abind_1.4-8            compiler_4.6.1         proxy_0.4-29          
-    ##  [53] withr_3.0.3            S7_0.2.2               BiocParallel_1.46.0    DBI_1.3.0             
-    ##  [57] fastDummies_1.7.6      MASS_7.3-65            classInt_0.4-11        units_1.0-1           
-    ##  [61] tools_4.6.1            lmtest_0.9-40          otel_0.2.0             httpuv_1.6.17         
-    ##  [65] future.apply_1.20.2    goftest_1.2-3          glue_1.8.1             nlme_3.1-169          
-    ##  [69] promises_1.5.0         sf_1.1-3               grid_4.6.1             Rtsne_0.17            
-    ##  [73] cluster_2.1.8.2        reshape2_1.4.5         generics_0.1.4         gtable_0.3.6          
-    ##  [77] spatstat.data_3.1-9    class_7.3-23           tidyr_1.3.2            data.table_1.18.6.1   
-    ##  [81] sp_2.2-3               xml2_1.6.0             BiocGenerics_0.58.1    spatstat.geom_3.8-2   
-    ##  [85] RcppAnnoy_0.0.23       ggrepel_0.9.8          RANN_2.6.3             pillar_1.11.1         
-    ##  [89] stringr_1.6.0          spam_2.11-4            RcppHNSW_0.7.0         limma_3.68.5          
-    ##  [93] later_1.4.8            splines_4.6.1          dplyr_1.2.1            lattice_0.22-9        
-    ##  [97] survival_3.8-6         deldir_2.0-4           tidyselect_1.2.1       CardinalIO_1.10.0     
-    ## [101] miniUI_0.1.2           pbapply_1.7-5          downlit_0.4.5          knitr_1.52            
-    ## [105] gridExtra_2.3.1        ProtGenerics_1.44.0    matter_2.14.0          scattermore_1.2       
-    ## [109] stats4_4.6.1           xfun_0.61              Biobase_2.72.0         statmod_1.5.2         
-    ## [113] matrixStats_1.5.0      stringi_1.8.9          yaml_2.3.12            evaluate_1.0.5        
-    ## [117] codetools_0.2-20       tibble_3.3.1           cli_3.6.6              ontologyIndex_2.12    
-    ## [121] uwot_0.2.5             xtable_1.8-8           reticulate_1.47.0      systemfonts_1.3.2     
-    ## [125] jquerylib_0.1.4        Rcpp_1.1.2             globals_0.19.1         spatstat.random_3.5-1 
-    ## [129] zeallot_0.2.0          png_0.1-9              spatstat.univar_3.2-0  parallel_4.6.1        
-    ## [133] pkgdown_2.2.1          ggplot2_4.0.3          dotCall64_1.2          listenv_1.0.0         
-    ## [137] viridisLite_0.4.3      e1071_1.7-17           scales_1.4.0           ggridges_0.5.7        
-    ## [141] SeuratObject_5.4.0     Cardinal_3.14.0        purrr_1.2.2            rlang_1.3.0           
-    ## [145] cowplot_1.2.0          shinyjs_2.1.1
+    ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0      magrittr_2.0.5     
+    ##   [5] farver_2.1.2        rmarkdown_2.32      fs_2.1.0            ragg_1.5.2         
+    ##   [9] vctrs_0.7.3         memoise_2.0.1       htmltools_0.5.9     sass_0.5.0         
+    ##  [13] sctransform_0.4.3   parallelly_1.50.0   KernSmooth_2.23-27  bslib_0.12.0       
+    ##  [17] htmlwidgets_1.6.4   desc_1.4.3          ica_1.0-3           plyr_1.8.9         
+    ##  [21] plotly_4.12.1       cachem_1.1.0        whisker_0.4.1       igraph_2.3.4       
+    ##  [25] mime_0.13           lifecycle_1.0.5     pkgconfig_2.0.3     Matrix_1.7-6       
+    ##  [29] R6_2.6.1            fastmap_1.2.0       future_1.82.0       shiny_1.15.0       
+    ##  [33] digest_0.6.39       patchwork_1.3.2     S4Vectors_0.50.3    Seurat_6.0.1       
+    ##  [37] RSpectra_0.16-2     irlba_2.4.1         textshaping_1.1.0   progressr_1.1.0    
+    ##  [41] httr_1.4.9          compiler_4.6.2      proxy_0.4-29        withr_3.0.3        
+    ##  [45] S7_1.0.0            BiocParallel_1.46.0 DBI_1.4.0           fastDummies_1.7.6  
+    ##  [49] MASS_7.3-66         classInt_0.4-11     tools_4.6.2         units_1.0-1        
+    ##  [53] otel_0.3.0          httpuv_1.6.17       future.apply_1.21.0 glue_1.8.1         
+    ##  [57] nlme_3.1-171        promises_1.5.0      grid_4.6.2          sf_1.1-3           
+    ##  [61] Rtsne_0.17          cluster_2.1.8.3     reshape2_1.4.5      generics_0.1.4     
+    ##  [65] gtable_0.3.6        class_7.3-24        tidyr_1.3.2         data.table_1.18.6.1
+    ##  [69] sp_2.2-4            xml2_1.6.0          BiocGenerics_0.58.1 RcppAnnoy_0.0.23   
+    ##  [73] ggrepel_0.9.8       RANN_2.6.3          pillar_1.11.1       stringr_1.6.0      
+    ##  [77] spam_2.11-4         RcppHNSW_0.7.0      limma_3.68.5        later_1.4.8        
+    ##  [81] dplyr_1.2.1         lattice_0.23-1      tidyselect_1.2.1    CardinalIO_1.10.0  
+    ##  [85] pbapply_1.7-5       downlit_0.4.5       knitr_1.52          gridExtra_2.3.1    
+    ##  [89] ProtGenerics_1.44.0 matter_2.14.0       scattermore_1.2     stats4_4.6.2       
+    ##  [93] xfun_0.63           pls_2.9-0           Biobase_2.72.0      statmod_1.5.2      
+    ##  [97] matrixStats_1.5.0   stringi_1.8.9       yaml_2.3.12         evaluate_1.0.5     
+    ## [101] codetools_0.2-20    tibble_3.3.1        cli_3.6.6           uwot_0.2.5         
+    ## [105] ontologyIndex_2.12  xtable_1.8-8        systemfonts_1.3.4   jquerylib_0.1.4    
+    ## [109] Rcpp_1.1.2          globals_0.20.0      zeallot_0.2.0       png_0.1-9          
+    ## [113] parallel_4.6.2      pkgdown_2.2.1       ggplot2_4.0.4       dotCall64_1.2      
+    ## [117] listenv_1.1.0       viridisLite_0.4.3   scales_1.4.0        ggridges_0.5.7     
+    ## [121] e1071_1.7-17        SeuratObject_5.4.0  Cardinal_3.14.0     purrr_1.2.2        
+    ## [125] rlang_1.3.0         cowplot_1.2.0       shinyjs_2.1.1

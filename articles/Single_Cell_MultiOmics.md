@@ -98,7 +98,35 @@ library(future)
 #> 
 #>     reset, run
 workers <- max(1L, min(4L, future::availableCores()))
+#> Warning in warn_future_reexport_deprecation("availableCores"):
+#> future::availableCores() is deprecated. Please use the identical
+#> parallelly::availableCores() instead [pkgdown::build_article() ->
+#> pkgdown::build_rmarkdown_article() -> rlang::inject() ->
+#> pkgdown::rmarkdown_render_with_seed() -> rmarkdown::render() -> knitr::knit()
+#> -> knitr::process_file() -> xfun:::handle_error() -> knitr::with_options() ->
+#> base::withCallingHandlers() -> knitr::process_group() -> knitr::call_block() ->
+#> knitr::block_exec() -> knitr::eng_r() -> knitr::in_input_dir() ->
+#> knitr::in_dir() -> knitr::evaluate() -> evaluate::evaluate() ->
+#> base::withRestarts() -> withRestartList() -> withOneRestart() ->
+#> doWithOneRestart() -> withRestartList() -> withOneRestart() ->
+#> doWithOneRestart() -> evaluate::with_handlers() -> base::eval() -> eval() ->
+#> base::withCallingHandlers() -> base::withVisible() -> base::eval() -> eval() ->
+#> future::availableCores()]
 future_strategy <- if (future::supportsMulticore()) "multicore" else "multisession"
+#> Warning in warn_future_reexport_deprecation("supportsMulticore"):
+#> future::supportsMulticore() is deprecated. Please use the identical
+#> parallelly::supportsMulticore() instead [pkgdown::build_article() ->
+#> pkgdown::build_rmarkdown_article() -> rlang::inject() ->
+#> pkgdown::rmarkdown_render_with_seed() -> rmarkdown::render() -> knitr::knit()
+#> -> knitr::process_file() -> xfun:::handle_error() -> knitr::with_options() ->
+#> base::withCallingHandlers() -> knitr::process_group() -> knitr::call_block() ->
+#> knitr::block_exec() -> knitr::eng_r() -> knitr::in_input_dir() ->
+#> knitr::in_dir() -> knitr::evaluate() -> evaluate::evaluate() ->
+#> base::withRestarts() -> withRestartList() -> withOneRestart() ->
+#> doWithOneRestart() -> withRestartList() -> withOneRestart() ->
+#> doWithOneRestart() -> evaluate::with_handlers() -> base::eval() -> eval() ->
+#> base::withCallingHandlers() -> base::withVisible() -> base::eval() -> eval() ->
+#> future::supportsMulticore()]
 plan(future_strategy, workers = workers)
 
 # Permit large spatial objects without over-provisioning GitHub-hosted runners.
@@ -267,13 +295,13 @@ functionality.
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -289,57 +317,50 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#>  [1] future_1.75.0       ggplot2_4.0.3       dplyr_1.2.1        
-#>  [4] Seurat_5.5.1        SeuratObject_5.4.0  sp_2.2-3           
-#>  [7] Cardinal_3.14.0     S4Vectors_0.50.2    ProtGenerics_1.44.0
+#>  [1] future_1.82.0       ggplot2_4.0.4       dplyr_1.2.1        
+#>  [4] Seurat_6.0.1        SeuratObject_5.4.0  sp_2.2-4           
+#>  [7] Cardinal_3.14.0     S4Vectors_0.50.3    ProtGenerics_1.44.0
 #> [10] BiocGenerics_0.58.1 generics_0.1.4      BiocParallel_1.46.0
 #> [13] SpaMTP_1.1.0.9000  
 #> 
 #> loaded via a namespace (and not attached):
-#>   [1] RColorBrewer_1.1-3     rstudioapi_0.19.0      jsonlite_2.0.0        
-#>   [4] magrittr_2.0.5         spatstat.utils_3.2-5   farver_2.1.2          
-#>   [7] rmarkdown_2.32         fs_2.1.0               ragg_1.5.2            
-#>  [10] vctrs_0.7.3            ROCR_1.0-12            memoise_2.0.1         
-#>  [13] spatstat.explore_3.8-2 htmltools_0.5.9        sass_0.4.10           
-#>  [16] sctransform_0.4.3      parallelly_1.48.0      KernSmooth_2.23-26    
-#>  [19] bslib_0.12.0           htmlwidgets_1.6.4      desc_1.4.3            
-#>  [22] ica_1.0-3              plyr_1.8.9             plotly_4.12.1         
-#>  [25] zoo_1.9-0              cachem_1.1.0           whisker_0.4.1         
-#>  [28] igraph_2.3.3           mime_0.13              lifecycle_1.0.5       
-#>  [31] pkgconfig_2.0.3        Matrix_1.7-5           R6_2.6.1              
-#>  [34] fastmap_1.2.0          fitdistrplus_1.2-6     shiny_1.14.0          
-#>  [37] digest_0.6.39          patchwork_1.3.2        tensor_1.5.1          
-#>  [40] RSpectra_0.16-2        irlba_2.3.7            textshaping_1.0.5     
-#>  [43] labeling_0.4.3         progressr_1.0.0        spatstat.sparse_3.2-0 
-#>  [46] httr_1.4.9             polyclip_1.10-7        abind_1.4-8           
-#>  [49] compiler_4.6.1         proxy_0.4-29           withr_3.0.3           
-#>  [52] S7_0.2.2               DBI_1.3.0              fastDummies_1.7.6     
-#>  [55] MASS_7.3-65            classInt_0.4-11        units_1.0-1           
-#>  [58] tools_4.6.1            lmtest_0.9-40          otel_0.2.0            
-#>  [61] httpuv_1.6.17          future.apply_1.20.2    goftest_1.2-3         
-#>  [64] glue_1.8.1             nlme_3.1-169           promises_1.5.0        
-#>  [67] sf_1.1-3               grid_4.6.1             Rtsne_0.17            
-#>  [70] cluster_2.1.8.2        reshape2_1.4.5         gtable_0.3.6          
-#>  [73] spatstat.data_3.1-9    class_7.3-23           tidyr_1.3.2           
-#>  [76] data.table_1.18.6.1    xml2_1.6.0             spatstat.geom_3.8-2   
-#>  [79] RcppAnnoy_0.0.23       ggrepel_0.9.8          RANN_2.6.3            
-#>  [82] pillar_1.11.1          stringr_1.6.0          spam_2.11-4           
-#>  [85] RcppHNSW_0.7.0         limma_3.68.5           later_1.4.8           
-#>  [88] splines_4.6.1          lattice_0.22-9         survival_3.8-6        
-#>  [91] deldir_2.0-4           tidyselect_1.2.1       CardinalIO_1.10.0     
-#>  [94] miniUI_0.1.2           pbapply_1.7-5          downlit_0.4.5         
-#>  [97] knitr_1.52             gridExtra_2.3.1        matter_2.14.0         
-#> [100] svglite_2.2.2          scattermore_1.2        xfun_0.61             
-#> [103] Biobase_2.72.0         statmod_1.5.2          matrixStats_1.5.0     
-#> [106] stringi_1.8.9          yaml_2.3.12            kableExtra_1.4.1      
-#> [109] evaluate_1.0.5         codetools_0.2-20       tibble_3.3.1          
-#> [112] cli_3.6.6              ontologyIndex_2.12     uwot_0.2.5            
-#> [115] xtable_1.8-8           reticulate_1.47.0      systemfonts_1.3.2     
-#> [118] jquerylib_0.1.4        Rcpp_1.1.2             globals_0.19.1        
-#> [121] spatstat.random_3.5-1  zeallot_0.2.0          png_0.1-9             
-#> [124] spatstat.univar_3.2-0  parallel_4.6.1         pkgdown_2.2.1         
-#> [127] dotCall64_1.2          listenv_1.0.0          viridisLite_0.4.3     
-#> [130] e1071_1.7-17           scales_1.4.0           ggridges_0.5.7        
-#> [133] purrr_1.2.2            rlang_1.3.0            cowplot_1.2.0         
-#> [136] shinyjs_2.1.1
+#>   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     
+#>   [4] magrittr_2.0.5      farver_2.1.2        rmarkdown_2.32     
+#>   [7] fs_2.1.0            ragg_1.5.2          vctrs_0.7.3        
+#>  [10] memoise_2.0.1       htmltools_0.5.9     sass_0.5.0         
+#>  [13] sctransform_0.4.3   parallelly_1.50.0   KernSmooth_2.23-27 
+#>  [16] bslib_0.12.0        htmlwidgets_1.6.4   desc_1.4.3         
+#>  [19] ica_1.0-3           plyr_1.8.9          plotly_4.12.1      
+#>  [22] cachem_1.1.0        whisker_0.4.1       igraph_2.3.4       
+#>  [25] mime_0.13           lifecycle_1.0.5     pkgconfig_2.0.3    
+#>  [28] Matrix_1.7-6        R6_2.6.1            fastmap_1.2.0      
+#>  [31] shiny_1.15.0        digest_0.6.39       patchwork_1.3.2    
+#>  [34] RSpectra_0.16-2     irlba_2.4.1         textshaping_1.1.0  
+#>  [37] labeling_0.4.3      progressr_1.1.0     httr_1.4.9         
+#>  [40] compiler_4.6.2      proxy_0.4-29        withr_3.0.3        
+#>  [43] S7_1.0.0            DBI_1.4.0           fastDummies_1.7.6  
+#>  [46] MASS_7.3-66         classInt_0.4-11     tools_4.6.2        
+#>  [49] units_1.0-1         otel_0.3.0          httpuv_1.6.17      
+#>  [52] future.apply_1.21.0 glue_1.8.1          nlme_3.1-171       
+#>  [55] promises_1.5.0      grid_4.6.2          sf_1.1-3           
+#>  [58] Rtsne_0.17          cluster_2.1.8.3     reshape2_1.4.5     
+#>  [61] gtable_0.3.6        class_7.3-24        tidyr_1.3.2        
+#>  [64] data.table_1.18.6.1 xml2_1.6.0          RcppAnnoy_0.0.23   
+#>  [67] ggrepel_0.9.8       RANN_2.6.3          pillar_1.11.1      
+#>  [70] stringr_1.6.0       spam_2.11-4         RcppHNSW_0.7.0     
+#>  [73] limma_3.68.5        later_1.4.8         lattice_0.23-1     
+#>  [76] tidyselect_1.2.1    CardinalIO_1.10.0   pbapply_1.7-5      
+#>  [79] downlit_0.4.5       knitr_1.52          gridExtra_2.3.1    
+#>  [82] matter_2.14.0       svglite_2.2.2       scattermore_1.2    
+#>  [85] xfun_0.63           pls_2.9-0           Biobase_2.72.0     
+#>  [88] statmod_1.5.2       matrixStats_1.5.0   stringi_1.8.9      
+#>  [91] yaml_2.3.12         kableExtra_1.4.1    evaluate_1.0.5     
+#>  [94] codetools_0.2-20    tibble_3.3.1        cli_3.6.6          
+#>  [97] uwot_0.2.5          ontologyIndex_2.12  xtable_1.8-8       
+#> [100] systemfonts_1.3.4   jquerylib_0.1.4     Rcpp_1.1.2         
+#> [103] globals_0.20.0      zeallot_0.2.0       png_0.1-9          
+#> [106] parallel_4.6.2      pkgdown_2.2.1       dotCall64_1.2      
+#> [109] listenv_1.1.0       viridisLite_0.4.3   scales_1.4.0       
+#> [112] ggridges_0.5.7      e1071_1.7-17        purrr_1.2.2        
+#> [115] rlang_1.3.0         cowplot_1.2.0       shinyjs_2.1.1
 ```

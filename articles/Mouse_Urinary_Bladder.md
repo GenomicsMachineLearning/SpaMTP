@@ -119,7 +119,7 @@ pig206_peaks
     ## pixelData(3): x, y, run
     ## coord(2): x = 10...120, y = 1...66
     ## runNames(1): PIGII_206
-    ## metadata(1): processing_20260919031555
+    ## metadata(1): processing_20261204055856
     ## mass range: 150.2917 to 999.8333 
     ## centroided: TRUE
 
@@ -193,7 +193,7 @@ pig206_peaks
     ## pixelData(4): x, y, run, ssc
     ## coord(2): x = 10...120, y = 1...66
     ## runNames(1): PIGII_206
-    ## metadata(1): processing_20260919031555
+    ## metadata(1): processing_20261204055856
     ## mass range: 150.2917 to 999.8333 
     ## centroided: TRUE
 
@@ -649,7 +649,7 @@ AnnotationInfo(bladder_annotated)
     ## [1] "3.0.7"
     ## 
     ## $generated_at
-    ## [1] "2026-09-19 03:16:59 UTC"
+    ## [1] "2026-12-04 05:59:55 UTC"
     ## 
     ## $candidates
     ## [1] 409
@@ -1172,10 +1172,10 @@ cluster_6_pathways[1:4,]
 
 | pathway_name | pathway_id | type | pathwayCategory | p_val | fdr | ratio | analytes_in_pathways | total_in_pathways |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Phosphatidylcholine Biosynthesis PC(14:0/22:1(13Z)) | SMP14237 | hmdb | smpdb3 | 0.0013101 | 0.1304617 | 0.1875 | 3 | 16 |
-| Phosphatidylcholine Biosynthesis PC(18:1(11Z)/18:0) | SMP14395 | hmdb | smpdb3 | 0.0013101 | 0.1304617 | 0.1875 | 3 | 16 |
-| Phosphatidylcholine Biosynthesis PC(18:1(9Z)/18:0) | SMP14424 | hmdb | smpdb3 | 0.0013101 | 0.1304617 | 0.1875 | 3 | 16 |
-| Phosphatidylcholine Biosynthesis PC(20:0/16:1(9Z)) | SMP14567 | hmdb | smpdb3 | 0.0013101 | 0.1304617 | 0.1875 | 3 | 16 |
+| Phosphatidylcholine Biosynthesis PC(14:0/22:1(13Z)) | SMP14237 | hmdb | smpdb3 | 0.0013774 | 0.1314687 | 0.1875 | 3 | 16 |
+| Phosphatidylcholine Biosynthesis PC(18:1(11Z)/18:0) | SMP14395 | hmdb | smpdb3 | 0.0013774 | 0.1314687 | 0.1875 | 3 | 16 |
+| Phosphatidylcholine Biosynthesis PC(18:1(9Z)/18:0) | SMP14424 | hmdb | smpdb3 | 0.0013774 | 0.1314687 | 0.1875 | 3 | 16 |
+| Phosphatidylcholine Biosynthesis PC(20:0/16:1(9Z)) | SMP14567 | hmdb | smpdb3 | 0.0013774 | 0.1314687 | 0.1875 | 3 | 16 |
 
 We can also run FisherPathwayTest using just m/z values. Lets try this
 below and see how the results differ. This time we will use `Chebi_db`,
@@ -1201,10 +1201,10 @@ cluster_6_mz_pathways[1:4,]
 
 | pathway_name | pathway_id | type | pathwayCategory | p_val | fdr | ratio | analytes_in_pathways | total_in_pathways |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/16:1(9Z)/16:1(9Z)) | SMP28204 | hmdb | smpdb3 | 0.0105764 | 0.608169 | 0.5 | 3 | 6 |
-| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/16:1(9Z)/18:0) | SMP28205 | hmdb | smpdb3 | 0.0105764 | 0.608169 | 0.5 | 3 | 6 |
-| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/18:0/18:2(9Z,12Z)) | SMP28207 | hmdb | smpdb3 | 0.0105764 | 0.608169 | 0.5 | 3 | 6 |
-| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/18:1(9Z)/18:1(9Z)) | SMP28218 | hmdb | smpdb3 | 0.0105764 | 0.608169 | 0.5 | 3 | 6 |
+| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/16:1(9Z)/16:1(9Z)) | SMP28204 | hmdb | smpdb3 | 0.0105943 | 0.6088359 | 0.5 | 3 | 6 |
+| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/16:1(9Z)/18:0) | SMP28205 | hmdb | smpdb3 | 0.0105943 | 0.6088359 | 0.5 | 3 | 6 |
+| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/18:0/18:2(9Z,12Z)) | SMP28207 | hmdb | smpdb3 | 0.0105943 | 0.6088359 | 0.5 | 3 | 6 |
+| Cardiolipin Biosynthesis CL(18:0/18:2(9Z,12Z)/18:1(9Z)/18:1(9Z)) | SMP28218 | hmdb | smpdb3 | 0.0105943 | 0.6088359 | 0.5 | 3 | 6 |
 
   
 
@@ -1611,13 +1611,13 @@ site for more.
 sessionInfo()
 ```
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R version 4.6.2 (2026-10-29)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -1633,93 +1633,84 @@ sessionInfo()
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] future_1.75.0          kableExtra_1.4.1       knitr_1.52            
-    ##  [4] htmltools_0.5.9        viridis_0.6.5          viridisLite_0.4.3     
-    ##  [7] EnhancedVolcano_1.30.0 ggrepel_0.9.8          ggplot2_4.0.3         
-    ## [10] dplyr_1.2.1            Seurat_5.5.1           SeuratObject_5.4.0    
-    ## [13] sp_2.2-3               Cardinal_3.14.0        S4Vectors_0.50.2      
-    ## [16] ProtGenerics_1.44.0    BiocGenerics_0.58.1    generics_0.1.4        
-    ## [19] BiocParallel_1.46.0    SpaMTP_1.1.0.9000     
+    ##  [1] kableExtra_1.4.1       knitr_1.52             htmltools_0.5.9       
+    ##  [4] viridis_0.6.5          viridisLite_0.4.3      EnhancedVolcano_1.30.0
+    ##  [7] ggrepel_0.9.8          ggplot2_4.0.4          dplyr_1.2.1           
+    ## [10] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
+    ## [13] Cardinal_3.14.0        S4Vectors_0.50.3       ProtGenerics_1.44.0   
+    ## [16] BiocGenerics_0.58.1    generics_0.1.4         BiocParallel_1.46.0   
+    ## [19] SpaMTP_1.1.0.9000     
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] RcppAnnoy_0.0.23            splines_4.6.1              
-    ##   [3] later_1.4.8                 tibble_3.3.1               
-    ##   [5] polyclip_1.10-7             fastDummies_1.7.6          
-    ##   [7] lifecycle_1.0.5             sf_1.1-3                   
-    ##   [9] edgeR_4.10.5                globals_0.19.1             
-    ##  [11] lattice_0.22-9              MASS_7.3-65                
-    ##  [13] crosstalk_1.2.2             magrittr_2.0.5             
-    ##  [15] limma_3.68.5                plotly_4.12.1              
-    ##  [17] sass_0.4.10                 rmarkdown_2.32             
-    ##  [19] jquerylib_0.1.4             yaml_2.3.12                
-    ##  [21] httpuv_1.6.17               otel_0.2.0                 
-    ##  [23] sctransform_0.4.3           spam_2.11-4                
-    ##  [25] spatstat.sparse_3.2-0       reticulate_1.47.0          
-    ##  [27] cowplot_1.2.0               pbapply_1.7-5              
-    ##  [29] DBI_1.3.0                   RColorBrewer_1.1-3         
-    ##  [31] abind_1.4-8                 Rtsne_0.17                 
-    ##  [33] GenomicRanges_1.64.0        purrr_1.2.2                
-    ##  [35] downlit_0.4.5               IRanges_2.46.0             
-    ##  [37] irlba_2.3.7                 listenv_1.0.0              
-    ##  [39] spatstat.utils_3.2-5        pheatmap_1.0.13            
-    ##  [41] units_1.0-1                 goftest_1.2-3              
-    ##  [43] RSpectra_0.16-2             spatstat.random_3.5-1      
-    ##  [45] matter_2.14.0               fitdistrplus_1.2-6         
-    ##  [47] parallelly_1.48.0           pkgdown_2.2.1              
-    ##  [49] svglite_2.2.2               DelayedArray_0.38.2        
-    ##  [51] codetools_0.2-20            scuttle_1.22.0             
-    ##  [53] xml2_1.6.0                  tidyselect_1.2.1           
-    ##  [55] farver_2.1.2                ScaledMatrix_1.20.0        
-    ##  [57] matrixStats_1.5.0           spatstat.explore_3.8-2     
-    ##  [59] Seqinfo_1.2.0               jsonlite_2.0.0             
-    ##  [61] BiocNeighbors_2.6.0         CardinalIO_1.10.0          
-    ##  [63] e1071_1.7-17                progressr_1.0.0            
-    ##  [65] scater_1.40.2               ggridges_0.5.7             
-    ##  [67] survival_3.8-6              systemfonts_1.3.2          
-    ##  [69] ggnewscale_0.5.2            tools_4.6.1                
-    ##  [71] ragg_1.5.2                  ica_1.0-3                  
-    ##  [73] Rcpp_1.1.2                  glue_1.8.1                 
-    ##  [75] SparseArray_1.12.2          gridExtra_2.3.1            
-    ##  [77] xfun_0.61                   MatrixGenerics_1.24.0      
-    ##  [79] withr_3.0.3                 fastmap_1.2.0              
-    ##  [81] shinyjs_2.1.1               rsvd_1.0.5                 
-    ##  [83] digest_0.6.39               R6_2.6.1                   
-    ##  [85] mime_0.13                   textshaping_1.0.5          
-    ##  [87] scattermore_1.2             tensor_1.5.1               
-    ##  [89] spatstat.data_3.1-9         tidyr_1.3.2                
-    ##  [91] data.table_1.18.6.1         class_7.3-23               
-    ##  [93] S4Arrays_1.12.0             httr_1.4.9                 
-    ##  [95] htmlwidgets_1.6.4           ontologyIndex_2.12         
-    ##  [97] whisker_0.4.1               uwot_0.2.5                 
-    ##  [99] pkgconfig_2.0.3             gtable_0.3.6               
-    ## [101] lmtest_0.9-40               S7_0.2.2                   
-    ## [103] XVector_0.52.0              SingleCellExperiment_1.34.0
-    ## [105] fgsea_1.38.0                dotCall64_1.2              
-    ## [107] scales_1.4.0                Biobase_2.72.0             
-    ## [109] png_0.1-9                   spatstat.univar_3.2-0      
-    ## [111] ggdendro_0.2.0              rstudioapi_0.19.0          
-    ## [113] reshape2_1.4.5              nlme_3.1-169               
-    ## [115] proxy_0.4-29                cachem_1.1.0               
-    ## [117] zoo_1.9-0                   stringr_1.6.0              
-    ## [119] KernSmooth_2.23-26          vipor_0.4.7                
-    ## [121] parallel_4.6.1              miniUI_0.1.2               
-    ## [123] desc_1.4.3                  pillar_1.11.1              
-    ## [125] grid_4.6.1                  vctrs_0.7.3                
-    ## [127] RANN_2.6.3                  promises_1.5.0             
-    ## [129] BiocSingular_1.28.0         beachmat_2.28.0            
-    ## [131] xtable_1.8-8                cluster_2.1.8.2            
-    ## [133] beeswarm_0.4.0              evaluate_1.0.5             
-    ## [135] zeallot_0.2.0               locfit_1.5-9.12            
-    ## [137] cli_3.6.6                   compiler_4.6.1             
-    ## [139] rlang_1.3.0                 rgoslin_1.16.0             
-    ## [141] future.apply_1.20.2         labeling_0.4.3             
-    ## [143] classInt_0.4-11             ggbeeswarm_0.7.3           
-    ## [145] plyr_1.8.9                  fs_2.1.0                   
-    ## [147] stringi_1.8.9               deldir_2.0-4               
-    ## [149] spatstat.geom_3.8-2         Matrix_1.7-5               
-    ## [151] RcppHNSW_0.7.0              patchwork_1.3.2            
-    ## [153] statmod_1.5.2               shiny_1.14.0               
-    ## [155] SummarizedExperiment_1.42.0 ROCR_1.0-12                
-    ## [157] igraph_2.3.3                memoise_2.0.1              
-    ## [159] bslib_0.12.0                fastmatch_1.1-8            
-    ## [161] ape_5.8-1
+    ##   [1] RcppAnnoy_0.0.23            later_1.4.8                
+    ##   [3] tibble_3.3.1                fastDummies_1.7.6          
+    ##   [5] lifecycle_1.0.5             sf_1.1-3                   
+    ##   [7] edgeR_4.10.7                globals_0.20.0             
+    ##   [9] lattice_0.23-1              MASS_7.3-66                
+    ##  [11] crosstalk_1.2.2             magrittr_2.0.5             
+    ##  [13] limma_3.68.5                plotly_4.12.1              
+    ##  [15] sass_0.5.0                  rmarkdown_2.32             
+    ##  [17] jquerylib_0.1.4             yaml_2.3.12                
+    ##  [19] httpuv_1.6.17               otel_0.3.0                 
+    ##  [21] sctransform_0.4.3           spam_2.11-4                
+    ##  [23] cowplot_1.2.0               pbapply_1.7-5              
+    ##  [25] DBI_1.4.0                   RColorBrewer_1.1-3         
+    ##  [27] abind_1.4-8                 Rtsne_0.17                 
+    ##  [29] GenomicRanges_1.64.0        purrr_1.2.2                
+    ##  [31] downlit_0.4.5               IRanges_2.46.0             
+    ##  [33] irlba_2.4.1                 listenv_1.1.0              
+    ##  [35] pheatmap_1.0.13             units_1.0-1                
+    ##  [37] RSpectra_0.16-2             matter_2.14.0              
+    ##  [39] parallelly_1.50.0           pkgdown_2.2.1              
+    ##  [41] svglite_2.2.2               codetools_0.2-20           
+    ##  [43] DelayedArray_0.38.2         scuttle_1.22.0             
+    ##  [45] xml2_1.6.0                  tidyselect_1.2.1           
+    ##  [47] farver_2.1.2                ScaledMatrix_1.20.0        
+    ##  [49] matrixStats_1.5.0           Seqinfo_1.2.0              
+    ##  [51] jsonlite_2.0.0              CardinalIO_1.10.0          
+    ##  [53] BiocNeighbors_2.6.0         e1071_1.7-17               
+    ##  [55] progressr_1.1.0             ggridges_0.5.7             
+    ##  [57] scater_1.40.2               systemfonts_1.3.4          
+    ##  [59] ggnewscale_0.5.2            tools_4.6.2                
+    ##  [61] ragg_1.5.2                  ica_1.0-3                  
+    ##  [63] Rcpp_1.1.2                  glue_1.8.1                 
+    ##  [65] gridExtra_2.3.1             SparseArray_1.12.3         
+    ##  [67] xfun_0.63                   MatrixGenerics_1.24.0      
+    ##  [69] withr_3.0.3                 fastmap_1.2.0              
+    ##  [71] shinyjs_2.1.1               digest_0.6.39              
+    ##  [73] rsvd_2.0.0                  R6_2.6.1                   
+    ##  [75] mime_0.13                   textshaping_1.1.0          
+    ##  [77] scattermore_1.2             tidyr_1.3.2                
+    ##  [79] pls_2.9-0                   data.table_1.18.6.1        
+    ##  [81] class_7.3-24                httr_1.4.9                 
+    ##  [83] htmlwidgets_1.6.4           S4Arrays_1.12.1            
+    ##  [85] ontologyIndex_2.12          whisker_0.4.1              
+    ##  [87] uwot_0.2.5                  pkgconfig_2.0.3            
+    ##  [89] gtable_0.3.6                S7_1.0.0                   
+    ##  [91] SingleCellExperiment_1.34.0 XVector_0.52.0             
+    ##  [93] fgsea_1.38.0                dotCall64_1.2              
+    ##  [95] scales_1.4.0                Biobase_2.72.0             
+    ##  [97] png_0.1-9                   ggdendro_0.2.0             
+    ##  [99] rstudioapi_0.19.0           reshape2_1.4.5             
+    ## [101] nlme_3.1-171                proxy_0.4-29               
+    ## [103] cachem_1.1.0                stringr_1.6.0              
+    ## [105] KernSmooth_2.23-27          vipor_0.4.7                
+    ## [107] parallel_4.6.2              desc_1.4.3                 
+    ## [109] pillar_1.11.1               grid_4.6.2                 
+    ## [111] vctrs_0.7.3                 RANN_2.6.3                 
+    ## [113] promises_1.5.0              BiocSingular_1.28.1        
+    ## [115] beachmat_2.28.0             xtable_1.8-8               
+    ## [117] cluster_2.1.8.3             beeswarm_0.4.0             
+    ## [119] evaluate_1.0.5              zeallot_0.2.0              
+    ## [121] locfit_1.5-9.12             cli_3.6.6                  
+    ## [123] compiler_4.6.2              rlang_1.3.0                
+    ## [125] rgoslin_1.16.0              future.apply_1.21.0        
+    ## [127] labeling_0.4.3              classInt_0.4-11            
+    ## [129] plyr_1.8.9                  fs_2.1.0                   
+    ## [131] ggbeeswarm_0.7.3            stringi_1.8.9              
+    ## [133] Matrix_1.7-6                RcppHNSW_0.7.0             
+    ## [135] patchwork_1.3.2             future_1.82.0              
+    ## [137] statmod_1.5.2               shiny_1.15.0               
+    ## [139] SummarizedExperiment_1.42.0 igraph_2.3.4               
+    ## [141] memoise_2.0.1               bslib_0.12.0               
+    ## [143] fastmatch_1.1-8             ape_5.8-1
