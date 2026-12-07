@@ -838,10 +838,10 @@ sessionInfo()
     ## other attached packages:
     ##  [1] kableExtra_1.4.1       knitr_1.52             viridis_0.6.5         
     ##  [4] viridisLite_0.4.3      EnhancedVolcano_1.30.0 ggrepel_0.9.8         
-    ##  [7] ggplot2_4.0.4          dplyr_1.2.1            Seurat_6.0.1          
+    ##  [7] ggplot2_4.0.5          dplyr_1.2.1            Seurat_6.0.1          
     ## [10] SeuratObject_5.4.0     sp_2.2-4               Cardinal_3.14.0       
     ## [13] S4Vectors_0.50.3       ProtGenerics_1.44.0    BiocGenerics_0.58.1   
-    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.1.0.9000     
+    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.2.0          
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     
@@ -854,16 +854,16 @@ sessionInfo()
     ##  [22] plotly_4.12.1       cachem_1.1.0        whisker_0.4.1      
     ##  [25] igraph_2.3.4        mime_0.13           lifecycle_1.0.5    
     ##  [28] pkgconfig_2.0.3     Matrix_1.7-6        R6_2.6.1           
-    ##  [31] fastmap_1.2.0       future_1.82.0       shiny_1.15.0       
+    ##  [31] fastmap_1.2.0       future_1.83.0       shiny_1.15.0       
     ##  [34] digest_0.6.39       patchwork_1.3.2     RSpectra_0.16-2    
     ##  [37] irlba_2.4.1         textshaping_1.1.0   labeling_0.4.3     
     ##  [40] progressr_1.1.0     httr_1.4.9          compiler_4.6.2     
-    ##  [43] proxy_0.4-29        withr_3.0.3         S7_1.0.0           
+    ##  [43] proxy_0.4-29        withr_3.0.3         S7_1.0.1           
     ##  [46] DBI_1.4.0           fastDummies_1.7.6   MASS_7.3-66        
     ##  [49] classInt_0.4-11     tools_4.6.2         units_1.0-1        
     ##  [52] otel_0.3.0          httpuv_1.6.17       future.apply_1.21.0
     ##  [55] glue_1.8.1          nlme_3.1-171        promises_1.5.0     
-    ##  [58] grid_4.6.2          sf_1.1-3            Rtsne_0.17         
+    ##  [58] grid_4.6.2          sf_1.1-4            Rtsne_0.17         
     ##  [61] cluster_2.1.8.3     reshape2_1.4.5      gtable_0.3.6       
     ##  [64] class_7.3-24        tidyr_1.3.2         data.table_1.18.6.1
     ##  [67] xml2_1.6.0          RcppAnnoy_0.0.23    RANN_2.6.3         
@@ -877,7 +877,7 @@ sessionInfo()
     ##  [91] yaml_2.3.12         evaluate_1.0.5      codetools_0.2-20   
     ##  [94] tibble_3.3.1        cli_3.6.6           uwot_0.2.5         
     ##  [97] ontologyIndex_2.12  reticulate_1.47.0   xtable_1.8-8       
-    ## [100] systemfonts_1.3.4   jquerylib_0.1.4     Rcpp_1.1.2         
+    ## [100] systemfonts_1.3.5   jquerylib_0.1.4     Rcpp_1.1.2         
     ## [103] globals_0.20.0      zeallot_0.2.0       png_0.1-9          
     ## [106] parallel_4.6.2      pkgdown_2.2.1       dotCall64_1.2      
     ## [109] listenv_1.1.0       scales_1.4.0        ggridges_0.5.7     

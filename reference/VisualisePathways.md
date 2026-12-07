@@ -1,7 +1,8 @@
 # Visualise Significant Pathways
 
-Displays the pathway analysis results form running the
-'FishersPathwayAnalysis()' function
+Displays the pathway analysis results from running the
+'FishersPathwayAnalysis()' function. Works with assays whose features
+are either m/z values ("mz-...") or RAMP IDs ("RAMP\_...")
 
 ## Usage
 
@@ -15,6 +16,9 @@ VisualisePathways(
   p_val_threshold = 0.1,
   method = "ward.D2",
   verbose = TRUE,
+  rotate = 0,
+  flip_x = FALSE,
+  flip_y = FALSE,
   ...
 )
 ```
@@ -32,8 +36,8 @@ VisualisePathways(
 
 - assay:
 
-  Character string defining the SpaMTP assay that contains m/z values
-  (default = "SPM").
+  Character string defining the SpaMTP assay that contains m/z values or
+  RAMP IDs (default = "SPM").
 
 - slot:
 
@@ -48,7 +52,7 @@ VisualisePathways(
 - p_val_threshold:
 
   The p-val cutoff to keep the pathways generated from fisher exact test
-  (default = "0.1").
+  (default = 0.1).
 
 - method:
 
@@ -59,6 +63,19 @@ VisualisePathways(
 
   Boolean indicating whether to show informative messages. If FALSE
   these messages will be suppressed (default = TRUE).
+
+- rotate:
+
+  Rotation applied to the spatial thumbnails, in degrees clockwise: 0,
+  90, 180 or 270 (default = 0).
+
+- flip_x:
+
+  Boolean; mirror the thumbnails left-to-right (default = FALSE).
+
+- flip_y:
+
+  Boolean; mirror the thumbnails top-to-bottom (default = FALSE).
 
 - ...:
 
@@ -71,5 +88,11 @@ A combined gg, ggplot object with pathway and dendrogram
 ## Examples
 
 ``` r
-#SpaMTP:::VisualisePathways(SpaMTP =seurat,pathway_df = pathway_df,p_val_threshold = 0.1,assay = "Spatial",slot = "counts")
+#VisualisePathways(
+#  SpaMTP = seurat,
+#  pathway_df = pathway_df,
+#  p_val_threshold = 0.1,
+#  assay = "Spatial",
+#  slot = "counts"
+#)
 ```

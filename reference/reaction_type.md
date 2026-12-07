@@ -6,7 +6,7 @@ properties used by the interactive pathway-network viewer.
 ## Usage
 
 ``` r
-data(reaction_type)
+reaction_type
 ```
 
 ## Format

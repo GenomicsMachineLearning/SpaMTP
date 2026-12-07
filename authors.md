@@ -32,7 +32,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/genomicsmachinelearning/SpaMTP/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/genomicsmachinelearning/SpaMTP/blob/v1.2.0/inst/CITATION)
 
 Causer A, Lu T, Kriel J, Moffet JJD, Fitzgerald CCJ, Newman A, Vu H, Tan
 X, Vo T, Cui C, Narayana VK, Whittle JR, Best SA, Freytag S, Nguyen Q

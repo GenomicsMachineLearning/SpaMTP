@@ -45,7 +45,7 @@ FishersPathwayAnalysis(
 
 - pval_cutoff:
 
-  A numerical value defining the adjusted p value cutoff for keeing
+  A numerical value defining the fdr threshold cutoff for keeping
   significant pathways (default = NULL).
 
 - verbose:

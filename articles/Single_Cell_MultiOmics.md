@@ -317,11 +317,11 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#>  [1] future_1.82.0       ggplot2_4.0.4       dplyr_1.2.1        
+#>  [1] future_1.83.0       ggplot2_4.0.5       dplyr_1.2.1        
 #>  [4] Seurat_6.0.1        SeuratObject_5.4.0  sp_2.2-4           
 #>  [7] Cardinal_3.14.0     S4Vectors_0.50.3    ProtGenerics_1.44.0
 #> [10] BiocGenerics_0.58.1 generics_0.1.4      BiocParallel_1.46.0
-#> [13] SpaMTP_1.1.0.9000  
+#> [13] SpaMTP_1.2.0       
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     
@@ -338,11 +338,11 @@ sessionInfo()
 #>  [34] RSpectra_0.16-2     irlba_2.4.1         textshaping_1.1.0  
 #>  [37] labeling_0.4.3      progressr_1.1.0     httr_1.4.9         
 #>  [40] compiler_4.6.2      proxy_0.4-29        withr_3.0.3        
-#>  [43] S7_1.0.0            DBI_1.4.0           fastDummies_1.7.6  
+#>  [43] S7_1.0.1            DBI_1.4.0           fastDummies_1.7.6  
 #>  [46] MASS_7.3-66         classInt_0.4-11     tools_4.6.2        
 #>  [49] units_1.0-1         otel_0.3.0          httpuv_1.6.17      
 #>  [52] future.apply_1.21.0 glue_1.8.1          nlme_3.1-171       
-#>  [55] promises_1.5.0      grid_4.6.2          sf_1.1-3           
+#>  [55] promises_1.5.0      grid_4.6.2          sf_1.1-4           
 #>  [58] Rtsne_0.17          cluster_2.1.8.3     reshape2_1.4.5     
 #>  [61] gtable_0.3.6        class_7.3-24        tidyr_1.3.2        
 #>  [64] data.table_1.18.6.1 xml2_1.6.0          RcppAnnoy_0.0.23   
@@ -357,7 +357,7 @@ sessionInfo()
 #>  [91] yaml_2.3.12         kableExtra_1.4.1    evaluate_1.0.5     
 #>  [94] codetools_0.2-20    tibble_3.3.1        cli_3.6.6          
 #>  [97] uwot_0.2.5          ontologyIndex_2.12  xtable_1.8-8       
-#> [100] systemfonts_1.3.4   jquerylib_0.1.4     Rcpp_1.1.2         
+#> [100] systemfonts_1.3.5   jquerylib_0.1.4     Rcpp_1.1.2         
 #> [103] globals_0.20.0      zeallot_0.2.0       png_0.1-9          
 #> [106] parallel_4.6.2      pkgdown_2.2.1       dotCall64_1.2      
 #> [109] listenv_1.1.0       viridisLite_0.4.3   scales_1.4.0       

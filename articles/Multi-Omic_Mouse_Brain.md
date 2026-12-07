@@ -1560,16 +1560,16 @@ sessionInfo()
     ## 
     ## other attached packages:
     ##  [1] patchwork_1.3.2        mclust_6.1.4           EnhancedVolcano_1.30.0
-    ##  [4] ggrepel_0.9.8          ggplot2_4.0.4          dplyr_1.2.1           
+    ##  [4] ggrepel_0.9.8          ggplot2_4.0.5          dplyr_1.2.1           
     ##  [7] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
     ## [10] Cardinal_3.14.0        S4Vectors_0.50.3       ProtGenerics_1.44.0   
     ## [13] BiocGenerics_0.58.1    generics_0.1.4         BiocParallel_1.46.0   
-    ## [16] SpaMTP_1.1.0.9000     
+    ## [16] SpaMTP_1.2.0          
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RcppAnnoy_0.0.23            later_1.4.8                
     ##   [3] tibble_3.3.1                fastDummies_1.7.6          
-    ##   [5] lifecycle_1.0.5             sf_1.1-3                   
+    ##   [5] lifecycle_1.0.5             sf_1.1-4                   
     ##   [7] edgeR_4.10.7                globals_0.20.0             
     ##   [9] lattice_0.23-1              MASS_7.3-66                
     ##  [11] crosstalk_1.2.2             magrittr_2.0.5             
@@ -1595,7 +1595,7 @@ sessionInfo()
     ##  [51] jsonlite_2.0.0              CardinalIO_1.10.0          
     ##  [53] BiocNeighbors_2.6.0         e1071_1.7-17               
     ##  [55] progressr_1.1.0             ggridges_0.5.7             
-    ##  [57] scater_1.40.2               systemfonts_1.3.4          
+    ##  [57] scater_1.40.2               systemfonts_1.3.5          
     ##  [59] ggnewscale_0.5.2            tools_4.6.2                
     ##  [61] ragg_1.5.2                  ica_1.0-3                  
     ##  [63] Rcpp_1.1.2                  glue_1.8.1                 
@@ -1612,7 +1612,7 @@ sessionInfo()
     ##  [85] S4Arrays_1.12.1             ontologyIndex_2.12         
     ##  [87] whisker_0.4.1               uwot_0.2.5                 
     ##  [89] pkgconfig_2.0.3             gtable_0.3.6               
-    ##  [91] S7_1.0.0                    SingleCellExperiment_1.34.0
+    ##  [91] S7_1.0.1                    SingleCellExperiment_1.34.0
     ##  [93] XVector_0.52.0              htmltools_0.5.9            
     ##  [95] fgsea_1.38.0                dotCall64_1.2              
     ##  [97] scales_1.4.0                kableExtra_1.4.1           
@@ -1636,7 +1636,7 @@ sessionInfo()
     ## [133] plyr_1.8.9                  fs_2.1.0                   
     ## [135] ggbeeswarm_0.7.3            stringi_1.8.9              
     ## [137] viridisLite_0.4.3           Matrix_1.7-6               
-    ## [139] RcppHNSW_0.7.0              future_1.82.0              
+    ## [139] RcppHNSW_0.7.0              future_1.83.0              
     ## [141] statmod_1.5.2               shiny_1.15.0               
     ## [143] SummarizedExperiment_1.42.0 igraph_2.3.4               
     ## [145] memoise_2.0.1               bslib_0.12.0               

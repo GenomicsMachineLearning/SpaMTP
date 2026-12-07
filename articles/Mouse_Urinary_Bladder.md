@@ -119,7 +119,7 @@ pig206_peaks
     ## pixelData(3): x, y, run
     ## coord(2): x = 10...120, y = 1...66
     ## runNames(1): PIGII_206
-    ## metadata(1): processing_20261204055856
+    ## metadata(1): processing_20261207044101
     ## mass range: 150.2917 to 999.8333 
     ## centroided: TRUE
 
@@ -193,7 +193,7 @@ pig206_peaks
     ## pixelData(4): x, y, run, ssc
     ## coord(2): x = 10...120, y = 1...66
     ## runNames(1): PIGII_206
-    ## metadata(1): processing_20261204055856
+    ## metadata(1): processing_20261207044101
     ## mass range: 150.2917 to 999.8333 
     ## centroided: TRUE
 
@@ -649,7 +649,7 @@ AnnotationInfo(bladder_annotated)
     ## [1] "3.0.7"
     ## 
     ## $generated_at
-    ## [1] "2026-12-04 05:59:55 UTC"
+    ## [1] "2026-12-07 04:41:58 UTC"
     ## 
     ## $candidates
     ## [1] 409
@@ -1635,16 +1635,16 @@ sessionInfo()
     ## other attached packages:
     ##  [1] kableExtra_1.4.1       knitr_1.52             htmltools_0.5.9       
     ##  [4] viridis_0.6.5          viridisLite_0.4.3      EnhancedVolcano_1.30.0
-    ##  [7] ggrepel_0.9.8          ggplot2_4.0.4          dplyr_1.2.1           
+    ##  [7] ggrepel_0.9.8          ggplot2_4.0.5          dplyr_1.2.1           
     ## [10] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
     ## [13] Cardinal_3.14.0        S4Vectors_0.50.3       ProtGenerics_1.44.0   
     ## [16] BiocGenerics_0.58.1    generics_0.1.4         BiocParallel_1.46.0   
-    ## [19] SpaMTP_1.1.0.9000     
+    ## [19] SpaMTP_1.2.0          
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RcppAnnoy_0.0.23            later_1.4.8                
     ##   [3] tibble_3.3.1                fastDummies_1.7.6          
-    ##   [5] lifecycle_1.0.5             sf_1.1-3                   
+    ##   [5] lifecycle_1.0.5             sf_1.1-4                   
     ##   [7] edgeR_4.10.7                globals_0.20.0             
     ##   [9] lattice_0.23-1              MASS_7.3-66                
     ##  [11] crosstalk_1.2.2             magrittr_2.0.5             
@@ -1670,7 +1670,7 @@ sessionInfo()
     ##  [51] jsonlite_2.0.0              CardinalIO_1.10.0          
     ##  [53] BiocNeighbors_2.6.0         e1071_1.7-17               
     ##  [55] progressr_1.1.0             ggridges_0.5.7             
-    ##  [57] scater_1.40.2               systemfonts_1.3.4          
+    ##  [57] scater_1.40.2               systemfonts_1.3.5          
     ##  [59] ggnewscale_0.5.2            tools_4.6.2                
     ##  [61] ragg_1.5.2                  ica_1.0-3                  
     ##  [63] Rcpp_1.1.2                  glue_1.8.1                 
@@ -1686,7 +1686,7 @@ sessionInfo()
     ##  [83] htmlwidgets_1.6.4           S4Arrays_1.12.1            
     ##  [85] ontologyIndex_2.12          whisker_0.4.1              
     ##  [87] uwot_0.2.5                  pkgconfig_2.0.3            
-    ##  [89] gtable_0.3.6                S7_1.0.0                   
+    ##  [89] gtable_0.3.6                S7_1.0.1                   
     ##  [91] SingleCellExperiment_1.34.0 XVector_0.52.0             
     ##  [93] fgsea_1.38.0                dotCall64_1.2              
     ##  [95] scales_1.4.0                Biobase_2.72.0             
@@ -1709,7 +1709,7 @@ sessionInfo()
     ## [129] plyr_1.8.9                  fs_2.1.0                   
     ## [131] ggbeeswarm_0.7.3            stringi_1.8.9              
     ## [133] Matrix_1.7-6                RcppHNSW_0.7.0             
-    ## [135] patchwork_1.3.2             future_1.82.0              
+    ## [135] patchwork_1.3.2             future_1.83.0              
     ## [137] statmod_1.5.2               shiny_1.15.0               
     ## [139] SummarizedExperiment_1.42.0 igraph_2.3.4               
     ## [141] memoise_2.0.1               bslib_0.12.0               
