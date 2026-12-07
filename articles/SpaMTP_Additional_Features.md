@@ -840,7 +840,7 @@ sessionInfo()
     ##  [7] ggplot2_4.0.5          dplyr_1.2.1            Seurat_6.0.1          
     ## [10] SeuratObject_5.4.0     sp_2.2-4               Cardinal_3.14.0       
     ## [13] S4Vectors_0.50.3       ProtGenerics_1.44.0    BiocGenerics_0.58.1   
-    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.1.0.9000     
+    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.2.0          
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     

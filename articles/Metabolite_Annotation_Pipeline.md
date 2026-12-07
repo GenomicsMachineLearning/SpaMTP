@@ -527,7 +527,7 @@ knitr::kable(annotation_info_table, row.names = FALSE)
 | schema_version | 2                          |
 | engine         | indexed-chemical-v2        |
 | ramp_version   | 3.0.7                      |
-| generated_at   | 2026-12-07 04:49:07 UTC    |
+| generated_at   | 2026-12-07 04:51:48 UTC    |
 | candidates     | 4                          |
 | assay          | SPM                        |
 | raw_mz_column  | raw_mz                     |
@@ -666,7 +666,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] SpaMTP_1.1.0.9000
+    ## [1] SpaMTP_1.2.0
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0      magrittr_2.0.5     
