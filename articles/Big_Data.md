@@ -140,10 +140,6 @@ Lets run this below and see an example of how to use this:
 spotted_small <- SelectROIs(spotted_small)
 ```
 
-### Please Wait
-
-![loading](/__static__/frontend/images/spinner.gif?v=ce6bcde20b2f6c562913c06be83f9e7c8a19b008017407a3094b76fa82bbd6b7f4048e032e07e534d4ab5442b9105294d612863735077ab13a47653a14c5866e)
-
   
 
 Here is an example of what the selection might look like:
@@ -223,7 +219,7 @@ sessionInfo()
     ##  [7] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
     ## [10] Cardinal_3.14.0        S4Vectors_0.50.3       ProtGenerics_1.44.0   
     ## [13] BiocGenerics_0.58.1    generics_0.1.4         BiocParallel_1.46.0   
-    ## [16] SpaMTP_1.2.0          
+    ## [16] SpaMTP_1.1.0.9000     
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     

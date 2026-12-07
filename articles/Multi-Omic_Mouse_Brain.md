@@ -425,9 +425,54 @@ users can align two datasets. This example can also be visualised
 msi_transformed <- AlignSpatialOmics(sm.data = msi_annotated, st.data = vis)
 ```
 
-### Please Wait
+------------------------------------------------------------------------
 
-![loading](/__static__/frontend/images/spinner.gif?v=ce6bcde20b2f6c562913c06be83f9e7c8a19b008017407a3094b76fa82bbd6b7f4048e032e07e534d4ab5442b9105294d612863735077ab13a47653a14c5866e)
+Instructions
+
+------------------------------------------------------------------------
+
+Rotation angle
+
+Move along x axis
+
+Move along y axis
+
+Stretch angle 1
+
+Stretch factor 1
+
+Stretch angle 2
+
+Stretch factor 2
+
+SM spot size
+
+ST point size
+
+Spot shape
+
+circle square
+
+SM plot feature
+
+orig.ident nCount_Spatial nFeature_Spatial
+
+ST plot feature
+
+orig.ident nCount_Spatial nFeature_Spatial lesion region RegionLoupe
+annotations
+
+Show image
+
+Show ST spots
+
+Show SM spots
+
+Mirror along x axis
+
+Mirror along y axis
+
+Return aligned data
 
     Loading required package: shiny
 
@@ -1352,14 +1397,14 @@ We can visualise the top 6 most significant pathways:
 head(ST_results)
 ```
 
-|                pathway                |  pctVar   | pval | padj | log2err  | size |
-|:-------------------------------------:|:---------:|:----:|:----:|:--------:|:----:|
-|     Glycolysis / Gluconeogenesis      | 0.9103877 |  0   |  0   | 1.195345 |  34  |
-| Transmission across Chemical Synapses | 1.0338212 |  0   |  0   | 1.095929 | 116  |
-|            Neuronal System            | 1.2160730 |  0   |  0   | 1.076868 | 180  |
-|      Biosynthesis of amino acids      | 0.8395755 |  0   |  0   | 1.067210 |  13  |
-|           Carbon metabolism           | 0.8395755 |  0   |  0   | 1.067210 |  13  |
-|    Fructose and mannose metabolism    | 0.7656430 |  0   |  0   | 1.057464 |  16  |
+|                pathway                |  pctVar   | pval | padj |  log2err  | size |
+|:-------------------------------------:|:---------:|:----:|:----:|:---------:|:----:|
+|     Glycolysis / Gluconeogenesis      | 0.9103877 |  0   |  0   | 1.1866510 |  34  |
+|            Neuronal System            | 1.2160730 |  0   |  0   | 1.1239150 | 180  |
+| Transmission across Chemical Synapses | 1.0338212 |  0   |  0   | 1.1239150 | 116  |
+|    Fructose and mannose metabolism    | 0.7656430 |  0   |  0   | 1.0073180 |  16  |
+|        HIF-1 signaling pathway        | 0.7317985 |  0   |  0   | 1.0073180 |  20  |
+|      Biosynthesis of amino acids      | 0.8395755 |  0   |  0   | 0.9865463 |  13  |
 
 Lets plot these:
 
@@ -1433,13 +1478,13 @@ ST_results[ST_results$pathway %in% selected_pathways,]
 
 | pathway | pctVar | pval | padj | log2err | size |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Dopamine Neurotransmitter Release Cycle | 0.4054643 | 0.0000000 | 0.0000001 | 0.7749390 | 16 |
-| Parkinson disease | 0.2077224 | 0.0000807 | 0.0004164 | 0.5384341 | 7 |
-| Dopaminergic synapse | 0.1640048 | 0.0011321 | 0.0028577 | 0.4550599 | 12 |
-| Parkinson’s disease pathway | 0.0588434 | 0.4075924 | 1.0000000 | 0.0550211 | 12 |
-| Dopamine Activation of Neurological Reward System | 0.0346916 | 0.4155844 | 1.0000000 | 0.0541201 | 3 |
-| Dopamine metabolism | 0.0170373 | 0.6813187 | 1.0000000 | 0.0312053 | 3 |
-| Dopamine beta-hydroxylase deficiency | 0.0085299 | 0.9280719 | 1.0000000 | 0.0127011 | 3 |
+| Dopamine Neurotransmitter Release Cycle | 0.4054643 | 0.0000000 | 0.0000004 | 0.7477397 | 16 |
+| Parkinson disease | 0.2077224 | 0.0002484 | 0.0010271 | 0.4984931 | 7 |
+| Dopaminergic synapse | 0.1640048 | 0.0012426 | 0.0026646 | 0.4550599 | 12 |
+| Parkinson’s disease pathway | 0.0588434 | 0.4135864 | 1.0000000 | 0.0543434 | 12 |
+| Dopamine Activation of Neurological Reward System | 0.0346916 | 0.4195804 | 1.0000000 | 0.0536770 | 3 |
+| Dopamine metabolism | 0.0170373 | 0.6973027 | 1.0000000 | 0.0300618 | 3 |
+| Dopamine beta-hydroxylase deficiency | 0.0085299 | 0.9240759 | 1.0000000 | 0.0130773 | 3 |
 
 ``` r
 
@@ -1564,7 +1609,7 @@ sessionInfo()
     ##  [7] Seurat_6.0.1           SeuratObject_5.4.0     sp_2.2-4              
     ## [10] Cardinal_3.14.0        S4Vectors_0.50.3       ProtGenerics_1.44.0   
     ## [13] BiocGenerics_0.58.1    generics_0.1.4         BiocParallel_1.46.0   
-    ## [16] SpaMTP_1.2.0          
+    ## [16] SpaMTP_1.1.0.9000     
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RcppAnnoy_0.0.23            later_1.4.8                

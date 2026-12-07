@@ -1,19 +1,5 @@
 # Changelog
 
-## SpaMTP 1.2.0
-
-- [`VisualisePathways()`](https://genomicsmachinelearning.github.io/SpaMTP/reference/VisualisePathways.md)
-  now supports assays with RAMP ID features (e.g. from
-  [`CreatePathwayAssay()`](https://genomicsmachinelearning.github.io/SpaMTP/reference/CreatePathwayAssay.md))
-  as well as m/z features.
-- [`VisualisePathways()`](https://genomicsmachinelearning.github.io/SpaMTP/reference/VisualisePathways.md)
-  handles subset objects (ROIs, background removed) by placing cells by
-  coordinate.
-- New `rotate`, `flip_x` and `flip_y` arguments for the spatial
-  thumbnails.
-- Single-feature pathways are drawn with a colour map instead of failing
-  in PCA.
-
 ## SpaMTP 1.1.0
 
 ***Updated SpaMTP Release (Oct 2025)***

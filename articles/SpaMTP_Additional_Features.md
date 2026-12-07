@@ -499,9 +499,8 @@ this [below](https://agc888.shinyapps.io/InteractiveSpatialPlot/):
 InteractiveSpatialPlot(ROI_HE)
 ```
 
-### Please Wait
-
-![loading](/__static__/frontend/images/spinner.gif?v=ce6bcde20b2f6c562913c06be83f9e7c8a19b008017407a3094b76fa82bbd6b7f4048e032e07e534d4ab5442b9105294d612863735077ab13a47653a14c5866e)
+``` shiny-text-output
+```
 
 Based on this plot, users can adjust the bin size of their data (by
 running `BinSpaMTP`) or can adjust the `plusminus` attribute when using
@@ -841,7 +840,7 @@ sessionInfo()
     ##  [7] ggplot2_4.0.5          dplyr_1.2.1            Seurat_6.0.1          
     ## [10] SeuratObject_5.4.0     sp_2.2-4               Cardinal_3.14.0       
     ## [13] S4Vectors_0.50.3       ProtGenerics_1.44.0    BiocGenerics_0.58.1   
-    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.2.0          
+    ## [16] generics_0.1.4         BiocParallel_1.46.0    SpaMTP_1.1.0.9000     
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] RColorBrewer_1.1-3  rstudioapi_0.19.0   jsonlite_2.0.0     
@@ -883,3 +882,6 @@ sessionInfo()
     ## [109] listenv_1.1.0       scales_1.4.0        ggridges_0.5.7     
     ## [112] e1071_1.7-17        purrr_1.2.2         rlang_1.3.0        
     ## [115] cowplot_1.2.0       shinyjs_2.1.1
+
+``` shiny-text-output
+```
