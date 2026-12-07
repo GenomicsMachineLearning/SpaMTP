@@ -527,7 +527,7 @@ knitr::kable(annotation_info_table, row.names = FALSE)
 | schema_version | 2                          |
 | engine         | indexed-chemical-v2        |
 | ramp_version   | 3.0.7                      |
-| generated_at   | 2026-12-07 04:51:48 UTC    |
+| generated_at   | 2026-12-07 06:49:12 UTC    |
 | candidates     | 4                          |
 | assay          | SPM                        |
 | raw_mz_column  | raw_mz                     |

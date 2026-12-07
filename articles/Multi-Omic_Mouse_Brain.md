@@ -425,54 +425,9 @@ users can align two datasets. This example can also be visualised
 msi_transformed <- AlignSpatialOmics(sm.data = msi_annotated, st.data = vis)
 ```
 
-------------------------------------------------------------------------
+### Please Wait
 
-Instructions
-
-------------------------------------------------------------------------
-
-Rotation angle
-
-Move along x axis
-
-Move along y axis
-
-Stretch angle 1
-
-Stretch factor 1
-
-Stretch angle 2
-
-Stretch factor 2
-
-SM spot size
-
-ST point size
-
-Spot shape
-
-circle square
-
-SM plot feature
-
-orig.ident nCount_Spatial nFeature_Spatial
-
-ST plot feature
-
-orig.ident nCount_Spatial nFeature_Spatial lesion region RegionLoupe
-annotations
-
-Show image
-
-Show ST spots
-
-Show SM spots
-
-Mirror along x axis
-
-Mirror along y axis
-
-Return aligned data
+![loading](/__static__/frontend/images/spinner.gif?v=ce6bcde20b2f6c562913c06be83f9e7c8a19b008017407a3094b76fa82bbd6b7f4048e032e07e534d4ab5442b9105294d612863735077ab13a47653a14c5866e)
 
     Loading required package: shiny
 
