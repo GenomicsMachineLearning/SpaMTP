@@ -1,3 +1,9 @@
+# SpaMTP 1.2.0
+* `VisualisePathways()` now supports assays with RAMP ID features (e.g. from `CreatePathwayAssay()`) as well as m/z features.
+* `VisualisePathways()` handles subset objects (ROIs, background removed) by placing cells by coordinate.
+* New `rotate`, `flip_x` and `flip_y` arguments for the spatial thumbnails.
+* Single-feature pathways are drawn with a colour map instead of failing in PCA.
+
 # SpaMTP (developmental)
 
 * Restored per-edge source labels, directions and parallel interactions in
