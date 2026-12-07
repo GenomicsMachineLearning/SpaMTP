@@ -331,7 +331,7 @@ FishersPathwayAnalysis <- function (Analyte,
   }
 
   if (!is.null(pval_cutoff)){
-    return = return %>% dplyr::filter(p_val <= pval_cutoff)
+    return = return %>% dplyr::filter(fdr <= pval_cutoff)
   }
 
 
