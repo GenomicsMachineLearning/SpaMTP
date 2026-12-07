@@ -28,9 +28,10 @@ RAMP_Reactome
 This object contains a collection of information for each RAMP Reactome network, including their source, destination, direction, and reaction type for both proteins and metabolites. Topology sources were retrieved on 2022-11-01; node identifiers were re-harmonised and integrity-checked against the bundled RaMP-DB 3.0.7 snapshot.
 }
 \details{
-Interaction labels and directions were restored from the pinned graphite
-archive. Edge tables retain the exact label in \code{source_reaction_type};
-\code{spamtp_interaction_repair} records the repair provenance on the collection.
-See \code{vignette("Pathway_Database_Integration", package = "SpaMTP")}.
+Interaction labels and directions were restored from the pinned
+graphite archive. Edge tables retain the exact label in
+\code{source_reaction_type}; \code{spamtp_interaction_repair} records the repair
+provenance on the collection. See
+\code{vignette("Pathway_Database_Integration", package = "SpaMTP")}.
 }
 \keyword{datasets}

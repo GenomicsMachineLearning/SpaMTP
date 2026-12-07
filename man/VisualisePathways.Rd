@@ -13,6 +13,9 @@ VisualisePathways(
   p_val_threshold = 0.1,
   method = "ward.D2",
   verbose = TRUE,
+  rotate = 0,
+  flip_x = FALSE,
+  flip_y = FALSE,
   ...
 )
 }
@@ -21,17 +24,23 @@ VisualisePathways(
 
 \item{pathway_df}{Dataframe containing the pathway enrichment results (output from SpaMTP::FishersPathwayAnalysis function).}
 
-\item{assay}{Character string defining the SpaMTP assay that contains m/z values (default = "SPM").}
+\item{assay}{Character string defining the SpaMTP assay that contains m/z values or RAMP IDs (default = "SPM").}
 
 \item{slot}{Character string defining the assay slot contain the intensity values (default = "counts").}
 
 \item{min_n}{Integer value specifying the minimum number of analytes required to be present in a pathway (default = 3).}
 
-\item{p_val_threshold}{The p-val cutoff to keep the pathways generated from fisher exact test (default = "0.1").}
+\item{p_val_threshold}{The p-val cutoff to keep the pathways generated from fisher exact test (default = 0.1).}
 
 \item{method}{Character string defining the statistical method used to calculate hclust (default = "ward.D2").}
 
 \item{verbose}{Boolean indicating whether to show informative messages. If FALSE these messages will be suppressed (default = TRUE).}
+
+\item{rotate}{Rotation applied to the spatial thumbnails, in degrees clockwise: 0, 90, 180 or 270 (default = 0).}
+
+\item{flip_x}{Boolean; mirror the thumbnails left-to-right (default = FALSE).}
+
+\item{flip_y}{Boolean; mirror the thumbnails top-to-bottom (default = FALSE).}
 
 \item{...}{The arguments pass to stats::hclust}
 }
@@ -39,8 +48,15 @@ VisualisePathways(
 A combined gg, ggplot object with pathway and dendrogram
 }
 \description{
-Displays the pathway analysis results form running the 'FishersPathwayAnalysis()' function
+Displays the pathway analysis results from running the 'FishersPathwayAnalysis()' function.
+Works with assays whose features are either m/z values ("mz-...") or RAMP IDs ("RAMP_...")
 }
 \examples{
-#SpaMTP:::VisualisePathways(SpaMTP =seurat,pathway_df = pathway_df,p_val_threshold = 0.1,assay = "Spatial",slot = "counts")
+#VisualisePathways(
+#  SpaMTP = seurat,
+#  pathway_df = pathway_df,
+#  p_val_threshold = 0.1,
+#  assay = "Spatial",
+#  slot = "counts"
+#)
 }

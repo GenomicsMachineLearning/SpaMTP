@@ -1,15 +1,19 @@
 #' Visualise Significant Pathways
 #'
-#' Displays the pathway analysis results form running the 'FishersPathwayAnalysis()' function
+#' Displays the pathway analysis results from running the 'FishersPathwayAnalysis()' function.
+#' Works with assays whose features are either m/z values ("mz-...") or RAMP IDs ("RAMP_...")
 #'
 #' @param SpaMTP SpaMTP Seurat object used to run FishersPathwayAnalysis function.
 #' @param pathway_df Dataframe containing the pathway enrichment results (output from SpaMTP::FishersPathwayAnalysis function).
-#' @param assay Character string defining the SpaMTP assay that contains m/z values (default = "SPM").
+#' @param assay Character string defining the SpaMTP assay that contains m/z values or RAMP IDs (default = "SPM").
 #' @param slot Character string defining the assay slot contain the intensity values (default = "counts").
 #' @param min_n Integer value specifying the minimum number of analytes required to be present in a pathway (default = 3).
-#' @param p_val_threshold The p-val cutoff to keep the pathways generated from fisher exact test (default = "0.1").
+#' @param p_val_threshold The p-val cutoff to keep the pathways generated from fisher exact test (default = 0.1).
 #' @param method Character string defining the statistical method used to calculate hclust (default = "ward.D2").
 #' @param verbose Boolean indicating whether to show informative messages. If FALSE these messages will be suppressed (default = TRUE).
+#' @param rotate Rotation applied to the spatial thumbnails, in degrees clockwise: 0, 90, 180 or 270 (default = 0).
+#' @param flip_x Boolean; mirror the thumbnails left-to-right (default = FALSE).
+#' @param flip_y Boolean; mirror the thumbnails top-to-bottom (default = FALSE).
 #' @param ... The arguments pass to stats::hclust
 #'
 #' @return A combined gg, ggplot object with pathway and dendrogram
@@ -18,7 +22,13 @@
 #' @import grid
 #'
 #' @examples
-#' #SpaMTP:::VisualisePathways(SpaMTP =seurat,pathway_df = pathway_df,p_val_threshold = 0.1,assay = "Spatial",slot = "counts")
+#' #VisualisePathways(
+#' #  SpaMTP = seurat,
+#' #  pathway_df = pathway_df,
+#' #  p_val_threshold = 0.1,
+#' #  assay = "Spatial",
+#' #  slot = "counts"
+#' #)
 VisualisePathways = function(SpaMTP,
                              pathway_df,
                              assay = "SPM",
@@ -27,33 +37,35 @@ VisualisePathways = function(SpaMTP,
                              p_val_threshold = 0.1,
                              method = "ward.D2",
                              verbose = TRUE,
+                             rotate = 0,
+                             flip_x = FALSE,
+                             flip_y = FALSE,
                              ...) {
+
   no_pathways_plot <- function(reason) {
     verbose_message(message_text = reason, verbose = verbose)
     ggplot2::ggplot() +
-      ggplot2::annotate(
-        "text",
-        x = 0,
-        y = 0,
-        label = reason,
-        size = 5
-      ) +
-      ggplot2::xlim(-1, 1) +
-      ggplot2::ylim(-1, 1) +
-      ggplot2::labs(title = "No pathways to visualise") +
+      ggplot2::annotate("text", x = 0, y = 0, label = reason) +
+      ggplot2::labs(title = "No pathways to visualise", subtitle = reason) +
       ggplot2::theme_void()
   }
 
-  if (is.null(min_n)){
+  if (!as.character(rotate) %in% c("0", "90", "180", "270")) {
+    stop("`rotate` must be one of 0, 90, 180 or 270 (degrees clockwise).", call. = FALSE)
+  }
+
+  ## ---- Filter pathways ----
+  if (is.null(min_n)) {
     stop("Incorrect minimum analyte number! `min_n` must be set to a value > 1. Please adjust this value accordingly ...")
   }
-  pathway_df = pathway_df[which(pathway_df$analytes_in_pathways>=min_n),]
+  pathway_df = pathway_df[which(pathway_df$analytes_in_pathways >= min_n), ]
   if (nrow(pathway_df) == 0L) {
     return(no_pathways_plot(
       paste0("No pathways contain at least ", min_n, " detected analytes.")
     ))
   }
 
+  ## ---- Reduce synonymous pathways ----
   pathway_df$duplicate_pathways <- rep(NA_character_, nrow(pathway_df))
   verbose_message(message_text = "Reducing synonymous pathways", verbose = verbose)
   index = seq_len(nrow(pathway_df))
@@ -77,7 +89,7 @@ VisualisePathways = function(SpaMTP,
       all_pathways = pathway_df[frst_ind, ]
       second_ind = which(duplicated(all_pathways$p_val))
       index = index[-which(index %in% frst_ind)]
-      if (length(second_ind)>0){
+      if (length(second_ind) > 0) {
         name = stringr::str_trim(name, side = "right")
 
         unique_pathways <- all_pathways[-second_ind, ]
@@ -90,18 +102,21 @@ VisualisePathways = function(SpaMTP,
 
         unique_pathways$pathway_name <- name
         merged_pathways = rbind(merged_pathways, unique_pathways)
-      } else{
+      } else {
         merged_pathways = rbind(merged_pathways, all_pathways)
       }
 
-    } else{
+    } else {
       merged_pathways = rbind(merged_pathways, pathway_df[index[1], ])
       index = index[-1]
     }
     setTxtProgressBar(pb, nrow(pathway_df) - length(index))
   }
   close(pb)
-  merged_pathways = merged_pathways %>% filter(p_val <= p_val_threshold) %>% mutate(signif_at_005level =   ifelse(p_val <= 0.05, "Significant", "Non-significant"))
+
+  merged_pathways = merged_pathways %>%
+    dplyr::filter(p_val <= p_val_threshold) %>%
+    dplyr::mutate(signif_at_005level = ifelse(p_val <= 0.05, "Significant", "Non-significant"))
 
   if (nrow(merged_pathways) == 0L) {
     return(no_pathways_plot(
@@ -109,8 +124,47 @@ VisualisePathways = function(SpaMTP,
     ))
   }
 
+  ## ---- Handle "mz" or "RAMP" pathway feature names ----
+  ## NOTE: this is deliberately done AFTER the early returns above, so that an
+  ## empty result returns an informative plot without needing a valid assay.
+  if (!assay %in% SeuratObject::Assays(SpaMTP)) {
+    stop("Assay '", assay, "' not found in the provided object.", call. = FALSE)
+  }
+  feats <- rownames(SpaMTP[[assay]]@features)
+
+  if (length(feats) == 0) stop("Assay has no features.", call. = FALSE)
+
+  is_mz   <- startsWith(feats, "mz-")
+  is_ramp <- startsWith(feats, "RAMP_")
+
+  if (all(is_mz)) {
+    feature_type <- "mz"
+  } else if (all(is_ramp)) {
+    feature_type <- "RAMP"
+  } else {
+    bad <- feats[!(is_mz | is_ramp)]
+    if (length(bad) > 0) {
+      stop(
+        "Assay features are in an incorrect format: all features must start with ",
+        "either \"mz-\" or \"RAMP_\". ",
+        length(bad), " invalid feature(s), e.g. ",
+        paste(head(bad, 5), collapse = ", "),
+        call. = FALSE
+      )
+    } else {
+      stop(
+        "Assay features are a mix of \"mz-\" and \"RAMP_\" prefixes: ",
+        "all features must start with the same prefix.",
+        call. = FALSE
+      )
+    }
+  }
+
+  verbose_message(message_text = paste0("Using feature type '", feature_type, "' for PCA and plotting ... "), verbose = verbose)
+
   retain_ind = seq_len(nrow(merged_pathways))
 
+  ## ---- Bar plot ----
   gg_bar1 = with(
     merged_pathways,
     ggplot() +  geom_bar(
@@ -163,10 +217,10 @@ VisualisePathways = function(SpaMTP,
         legend.position = "left",
         panel.grid.major = element_blank(),
         panel.grid.minor = element_blank()
-      )+labs(y= "Number of analytes in pathway", x = "Pathway names")
+      ) + labs(y = "Number of analytes in pathway", x = "Pathway names")
   )
 
-  # Get the raster illustration for each pathway
+  ## ---- Spatial thumbnail for each pathway ----
   image_raster = list()
   verbose_message(message_text = "Generating images for visualising pathway enrichment across the sample ... ", verbose = verbose)
   pb = txtProgressBar(
@@ -175,60 +229,101 @@ VisualisePathways = function(SpaMTP,
     initial = 0,
     style = 3
   )
-  mass_matrix = Matrix::t(SpaMTP[[assay]]@layers[[slot]])
 
-  for(z in seq_len(nrow(merged_pathways))){
-    mzs = paste0("mz-",
-                 stringr::str_extract_all(merged_pathways$adduct_info[z], "\\d+\\.\\d+")[[1]])
-    if ("mz-" %in% mzs){
-      image_raster[[z]] <- NULL
-    } else{
-      mat_ind = which(row.names(SpaMTP[[assay]]@features) %in% mzs)
-      pca_result <- prcomp(mass_matrix[, mat_ind])
-      nc = 3
-      pca_re_df <- pca_result[["x"]][, 1:nc]
-      pca_df_normalized <- as.data.frame(apply(
-        pca_re_df,
-        MARGIN = 2 ,
-        FUN =  function(x)
-          (x - min(x)) / (max(x) - min(x))
-      ))
-      coords <- GetTissueCoordinates(SpaMTP)[c("x", "y")]
-      # Convert the normalized UMAP result to an image matrix
-      # 3 channels side by side
+  # Robust 0-1 scaling: clips the top 1% so a few outlier pixels don't make everything dark
+  rescale01 <- function(x, upper = 0.99) {
+    hi <- quantile(x, upper, na.rm = TRUE)
+    lo <- min(x, na.rm = TRUE)
+    if (hi <= lo) hi <- max(x, na.rm = TRUE)
+    if (hi <= lo) return(rep(0, length(x)))
+    pmin(pmax((x - lo) / (hi - lo), 0), 1)
+  }
 
-      rgb_m = array(dim = c(max(coords[, 1]), max(coords[, 2]), nc))
-      for (j in 1:nc) {
-        rgb_m[, , j] = matrix(pca_df_normalized[, j], nrow = max(coords[, 1]))
-      }
-      # Convert the image matrix to a raster object
-      image_raster[[z]] <- as.raster(rgb_m)
-      # # Plot the RGB image using ggplot2
-      # ggplot() + annotation_custom(rasterGrob(image_raster, width = unit(1, "npc"), height = unit(1, "npc"))) +
-      #   theme_void()
-      setTxtProgressBar(pb, z)
+  mass_matrix <- Matrix::t(SpaMTP[[assay]]@layers[[slot]])
+  if (is.null(rownames(mass_matrix))) rownames(mass_matrix) <- colnames(SpaMTP[[assay]])
+  if (is.null(colnames(mass_matrix))) colnames(mass_matrix) <- rownames(SpaMTP[[assay]]@features)
+
+  # Align coordinates to the cells in the matrix by name (not by position)
+  coords <- GetTissueCoordinates(SpaMTP)
+  if ("cell" %in% colnames(coords)) rownames(coords) <- coords$cell
+  keep <- rownames(mass_matrix) %in% rownames(coords)
+  if (!any(keep)) stop("No cells in the assay matched the tissue coordinates.", call. = FALSE)
+  mass_matrix <- mass_matrix[keep, , drop = FALSE]
+  coords      <- coords[rownames(mass_matrix), c("x", "y")]
+  grid        <- .coords_to_grid(coords)
+
+  feat_names <- colnames(mass_matrix)
+
+  for (z in seq_len(nrow(merged_pathways))) {
+
+    if (feature_type == "mz") {
+      path_feats <- paste0("mz-", stringr::str_extract_all(merged_pathways$adduct_info[z], "\\d+\\.\\d+")[[1]])
+    } else {
+      path_feats <- toupper(stringr::str_split(merged_pathways$metabolite_id_list[z], ";")[[1]])
     }
+
+    mat_ind <- which(feat_names %in% path_feats)
+    if (length(mat_ind) == 0) {
+      image_raster[z] <- list(NULL)   # NOT [[z]] <- NULL, which deletes the element
+      setTxtProgressBar(pb, z)
+      next
+    }
+
+    sub_mat <- as.matrix(mass_matrix[, mat_ind, drop = FALSE])
+    sub_mat[!is.finite(sub_mat)] <- 0
+
+    # Drop constant features (nothing to learn from them, can upset the SVD)
+    sub_mat <- sub_mat[, apply(sub_mat, 2, function(x) length(unique(x)) > 1), drop = FALSE]
+
+    if (ncol(sub_mat) == 0) {
+      image_raster[z] <- list(NULL)
+      setTxtProgressBar(pb, z)
+      next
+    }
+
+    if (ncol(sub_mat) == 1) {
+      # Single feature: PCA is meaningless, so show its intensity with a colour map
+      v <- rescale01(sub_mat[, 1])
+      channels <- t(grDevices::col2rgb(viridisLite::viridis(256)[as.integer(v * 255) + 1])) / 255
+    } else {
+      pca <- tryCatch(prcomp(sub_mat), error = function(e) NULL)
+      if (is.null(pca)) {
+        image_raster[z] <- list(NULL)
+        setTxtProgressBar(pb, z)
+        next
+      }
+      nc <- min(3, ncol(pca$x))
+      channels <- matrix(apply(pca$x[, 1:nc, drop = FALSE], 2, rescale01), nrow = nrow(sub_mat))
+      if (nc < 3) channels <- cbind(channels, matrix(0, nrow(channels), 3 - nc))
+    }
+
+    image_raster[[z]] <- .make_pathway_raster(channels, grid,
+                                              rotate = rotate,
+                                              flip_x = flip_x,
+                                              flip_y = flip_y)
+    setTxtProgressBar(pb, z)
   }
   close(pb)
-  if (length(image_raster)>0){
-    for (k in 1:length(image_raster)) {
-      if (!is.null(image_raster[[k]])){
+
+  if (length(image_raster) > 0) {
+    for (k in seq_along(image_raster)) {
+      if (!is.null(image_raster[[k]])) {
         gg_bar1 =  gg_bar1 + ggplot2::annotation_custom(
           grid::rasterGrob(
             image_raster[[k]],
             width = unit(1, "npc"),
-            height = unit(1, "npc")
+            height = unit(1, "npc"),
+            interpolate = FALSE
           ),
           xmin = k - 0.5,
           xmax = k + 0.5,
-          ymin = -3.5 ,
+          ymin = -3.5,
           ymax = -0.3
         )
       }
     }
   }
   gg_bar1 =  gg_bar1 + ylim(-2, max(merged_pathways$total_in_pathways) + 5)
-  #gg_bar1
 
   if (nrow(merged_pathways) == 1L) {
     verbose_message(
@@ -238,10 +333,7 @@ VisualisePathways = function(SpaMTP,
     return(gg_bar1)
   }
 
-  # Adding the dendrogram
-
-  # data(pathway, package = "SpaMTP")
-  # data(analytehaspathway, package = "SpaMTP")
+  ## ---- Dendrogram (Jaccard distance between pathways) ----
   jaccard_matrix = matrix(nrow = nrow(merged_pathways),
                           ncol = nrow(merged_pathways))
 
@@ -257,7 +349,6 @@ VisualisePathways = function(SpaMTP,
     }
   }
   diag(jaccard_matrix) = 1
-
 
   # Generate a dendrogram
   hc <- as.dendrogram(hclust(as.dist(jaccard_matrix), method = method, ...))
@@ -284,7 +375,7 @@ VisualisePathways = function(SpaMTP,
       yend = yend
     )) +
     scale_x_continuous(expand = c(0, 0.5),
-                       limits = c(0,max(segment_hc$xend))) +
+                       limits = c(0, max(segment_hc$xend))) +
     scale_y_continuous(
       expand = c(0, 0),
       breaks = pos_table$y_center,
@@ -301,17 +392,71 @@ VisualisePathways = function(SpaMTP,
     theme_bw() +
     theme(panel.grid.minor = element_blank())
 
-  # # Combine the dendrogram and bar plot
-  # combined_plot <- grid.arrange(gg_bar1,ggplotify::as.ggplot(dendro), widths = c(5, 1), nrow =1)
-
   combined_plot = cowplot::plot_grid(gg_bar1,
                                      plt_dendr,
                                      align = 'h',
                                      rel_widths = c(6, 1))
   verbose_message(message_text = "\nDone", verbose = verbose)
-  # Show the plot
   return(combined_plot)
 }
+
+
+
+#' Convert x/y tissue coordinates to integer pixel indices
+#'
+#' Helper for `VisualisePathways`. Handles gaps, offsets and regular spacing,
+#' so subset objects (ROIs, background removed) are placed correctly.
+#'
+#' @param coords data.frame with numeric columns `x` and `y`.
+#' @return data.frame with integer columns `col` (from x) and `row` (from y).
+#' @noRd
+.coords_to_grid <- function(coords) {
+  snap <- function(v) {
+    u    <- sort(unique(v))
+    step <- if (length(u) > 1) min(diff(u)) else 1
+    idx  <- round((v - min(v)) / step) + 1
+    # Fall back to rank-based indexing if coordinates are irregular and the grid would explode
+    if (max(idx) > 5000) idx <- match(v, u)
+    idx
+  }
+  data.frame(col = snap(coords$x), row = snap(coords$y))
+}
+
+
+#' Build a raster from per-cell RGB channels, leaving empty pixels transparent
+#'
+#' Helper for `VisualisePathways`.
+#'
+#' @param channels Numeric matrix (n_cells x 3) with values in 0-1.
+#' @param grid data.frame from `.coords_to_grid()`.
+#' @param bg Background colour for pixels with no cell (default NA = transparent).
+#' @param rotate Rotation in degrees clockwise: 0, 90, 180 or 270 (default = 0).
+#' @param flip_x Boolean; mirror left-to-right (default = FALSE).
+#' @param flip_y Boolean; mirror top-to-bottom (default = FALSE).
+#' @return A `raster` object.
+#' @noRd
+.make_pathway_raster <- function(channels, grid, bg = NA_character_,
+                                 rotate = 0, flip_x = FALSE, flip_y = FALSE) {
+  nr <- max(grid$row)
+  nc <- max(grid$col)
+  channels[is.na(channels)] <- 0
+  cell_cols <- grDevices::rgb(channels[, 1], channels[, 2], channels[, 3])
+  m <- matrix(bg, nrow = nr, ncol = nc)
+  m[cbind(nr - grid$row + 1, grid$col)] <- cell_cols   # flip so high y is at the top
+
+  # Flips first (in the image's own orientation), then rotation (clockwise)
+  if (flip_x) m <- m[, ncol(m):1, drop = FALSE]
+  if (flip_y) m <- m[nrow(m):1, , drop = FALSE]
+  m <- switch(as.character(rotate),
+              "0"   = m,
+              "90"  = t(m[nrow(m):1, , drop = FALSE]),
+              "180" = m[nrow(m):1, ncol(m):1, drop = FALSE],
+              "270" = t(m)[ncol(m):1, , drop = FALSE]
+  )
+  as.raster(m)
+}
+
+
 
 
 
@@ -347,7 +492,7 @@ PlotRegionalPathways <- function(regpathway,
     }
     if (!ident.column %in% colnames(regpathway)) {
       stop(
-        "Column '",ident, "' not found in the provided `regpathway` dataframe! Make sure the ident.column is present ...")
+        "Column '", ident.column, "' not found in the provided `regpathway` dataframe! Make sure the ident.column is present ...")
     }
   } else {
     stop("Incorrect DE data.frame! A input for `regpathway` has not been provided. Please provide a data.frame containing significant pathways per ident. `regpathway` can be generated by running `FindRegionalPathways()` ...")
@@ -901,10 +1046,3 @@ addGesecaScores <- function(pathways,
 
   return(res)
 }
-
-
-
-
-
-
-

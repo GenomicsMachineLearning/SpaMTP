@@ -24,11 +24,11 @@ AnnotateMZ(
 
 \item{index}{Optional pre-built \code{spamtp_mz_index}.}
 
-\item{polarity}{Ion mode. When \code{NULL}, infer it from \code{index} or the
-matrix profile, falling back to positive mode.}
+\item{polarity}{Ion mode. When \code{NULL}, infer it from \code{index} or the matrix
+profile, falling back to positive mode.}
 
-\item{adducts}{Optional adduct subset. When \code{NULL}, retain the complete
-rule space selected by the matrix profile or polarity.}
+\item{adducts}{Optional adduct subset. When \code{NULL}, retain the complete rule
+space selected by the matrix profile or polarity.}
 
 \item{rules}{Optional custom rule table.}
 

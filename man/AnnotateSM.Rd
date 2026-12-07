@@ -38,11 +38,11 @@ is used (or a smaller value inferred from \code{tof_resolution}). Set to zero
 for exact numerical matches.}
 
 \item{adducts}{Optional adduct names/notations; see \code{AdductRules()}. If
-\code{NULL}, use the complete rule space selected from \code{maldi_matrix}, or
-all validated general rules for the selected polarity when no matrix is given.}
+\code{NULL}, use the complete rule space selected from \code{maldi_matrix}, or all
+validated general rules for the selected polarity when no matrix is given.}
 
-\item{polarity}{Character string defining the ion mode. When \code{NULL}, use
-the MALDI matrix profile default, a supplied index's mode, or positive mode
+\item{polarity}{Character string defining the ion mode. When \code{NULL}, use the
+MALDI matrix profile default, a supplied index's mode, or positive mode
 when neither is available.}
 
 \item{tof_resolution}{Instrument resolving power retained for compatibility;
@@ -65,9 +65,9 @@ annotation.}
 \item{verbose}{Boolean indicating whether to show the message. If TRUE the message will be show, else the message will be suppressed (default = TRUE).}
 
 \item{maldi_matrix}{Optional MALDI matrix or derivatization reagent name.
-When supplied, SpaMTP selects validated matrix-specific rules automatically.
-\code{adducts} is optional and only restricts that automatic search space when
-explicitly supplied.}
+When supplied, SpaMTP selects validated matrix-specific rules
+automatically. \code{adducts} is optional and only restricts that automatic
+search space when explicitly supplied.}
 
 \item{...}{Additional indexed annotation/scoring arguments passed to
 \code{annotateTable()}, such as \code{index}, \code{rules}, or \code{ms1_spectrum}.}

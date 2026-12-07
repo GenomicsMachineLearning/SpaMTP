@@ -26,7 +26,7 @@ FishersPathwayAnalysis(
 
 \item{pathway_all_info}{Whether to included all genes/ screened in the return (default = FALSE).}
 
-\item{pval_cutoff}{A numerical value defining the adjusted p value cutoff for keeing significant pathways (default = NULL).}
+\item{pval_cutoff}{A numerical value defining the fdr threshold cutoff for keeping significant pathways (default = NULL).}
 
 \item{verbose}{Boolean indicating whether to show informative messages. If FALSE these messages will be suppressed (default = TRUE).}
 

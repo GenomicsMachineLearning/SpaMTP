@@ -33,8 +33,8 @@ is used (or a smaller value inferred from \code{tof_resolution}). Set to zero
 for exact numerical matches.}
 
 \item{adducts}{Optional adduct names/notations; see \code{AdductRules()}. If
-\code{NULL}, use the complete rule space selected from \code{maldi_matrix}, or
-all validated general rules for the selected polarity when no matrix is given.}
+\code{NULL}, use the complete rule space selected from \code{maldi_matrix}, or all
+validated general rules for the selected polarity when no matrix is given.}
 
 \item{polarity}{Character string defining the ion mode. When \code{NULL}, infer
 it from a supplied index or MALDI matrix profile, otherwise use positive.}

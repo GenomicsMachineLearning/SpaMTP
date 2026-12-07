@@ -99,6 +99,7 @@ Imports:
     tibble,
     tidyr,
     utils,
+    viridisLite,
     zeallot
 URL: https://github.com/genomicsmachinelearning/SpaMTP, https://genomicsmachinelearning.github.io/SpaMTP, https://genomicsmachinelearning.github.io/SpaMTP/developmental, https://doi.org/10.1038/s41592-026-03140-8
 BugReports: https://github.com/genomicsmachinelearning/SpaMTP/issues
